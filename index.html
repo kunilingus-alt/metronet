@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetroNet — Твое пространство</title>
+    <!-- Подключаем базу векторных иконок FontAwesome -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <!-- Подключаем стили -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка MetroNet -->
+    <div class="header"><i class="fa-solid fa-subway"></i>Metro<span>Net</span></div>
+    
+    <div class="main">
+        <!-- Левое меню -->
+        <div class="menu">
+            <a href="#" class="menu-link active" data-tab="station-tab"><i class="fa-solid fa-house-user"></i>Моя Станция</a>
+            <a href="#" class="menu-link" data-tab="lines-tab"><i class="fa-solid fa-newspaper"></i>Лента Новостей</a>
+            <a href="#" class="menu-link" data-tab="wallet-tab"><i class="fa-solid fa-wallet"></i>Валюта</a>
+            <a href="#" class="menu-link" data-tab="subs-tab"><i class="fa-solid fa-gem"></i>Подписки</a>
+            <a href="#" class="menu-link" data-tab="gifts-tab"><i class="fa-solid fa-gift"></i>Подарки</a>
+        </div>
+        
+        <!-- Центральная часть -->
+        <div class="feed">
+            
+            <!-- ВКЛАДКА 1: МОЯ СТАНЦИЯ -->
+            <div id="station-tab" class="tab-content">
+                <div class="profile-card">
+                    <div class="profile-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                    <div class="profile-info">
+                        <div class="profile-name-wrapper">
+                            <span class="profile-display-name" id="user-display-name">Главный_Машинист</span>
+                            <span class="verified-x" id="profile-blue-badge">✓</span>
+                            <span class="badge-dev" id="profile-dev-badge">Разраб</span>
+                        </div>
+                        <div class="profile-username" id="user-handle">@metronet_boss</div>
+                        <div class="profile-balance">Баланс: <span id="balance-count">0</span> Ⓜ️</div>
+                        
+                        <!-- Контейнер для отображения подарков -->
+                        <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;" id="profile-gifts-container"></div>
+                    </div>
+                    <button class="btn-edit" id="toggle-edit-btn"><i class="fa-solid fa-pen-to-square"></i> Настроить станцию</button>
+                </div>
+
+                <!-- Форма редактирования -->
+                <div class="edit-form" id="profile-edit-form">
+                    <div class="edit-form-group">
+                        <label>Имя профиля</label>
+                        <input type="text" id="input-name" value="Главный_Машинист">
+                    </div>
+                    <div class="edit-form-group">
+                        <label>Юзернейм (без @)</label>
+                        <input type="text" id="input-username" value="metronet_boss">
+                    </div>
+                    <button class="btn" id="save-profile-btn">Сохранить изменения</button>
+                </div>
+
+                <h2>Что нового у тебя?</h2>
+                <textarea placeholder="Оставь свое сообщение на стене... (Валюта капает только Админам!)" rows="3"></textarea>
+                <button class="btn" id="publish-btn"><i class="fa-solid fa-paper-plane"></i> Пустить состав</button>
+                
+                <div class="posts-container" style="margin-top: 30px;"></div>
+            </div>
+
+            <!-- ВКЛАДКА 2: ЛЕНТА НОВОСТЕЙ -->
+            <div id="lines-tab" class="tab-content" style="display: none;">
+                <h2>Лента Новостей</h2>
+                <div class="system-notice">
+                    <span style="color: #1d9bf0; font-weight: bold;">📢 Системное сообщение:</span> В MetroNet успешно завезена витрина анимированных подарков! Забирай Маску Сварщика.
+                </div>
+            </div>
+
+            <!-- ВКЛАДКА 3: ВНУТРЕННЯЯ ВАЛЮТА -->
+            <div id="wallet-tab" class="tab-content" style="display: none;">
+                <h2>Внутренняя Валюта MetroNet</h2>
+                <div class="wallet-card">
+                    <div style="font-size: 50px; margin-bottom: 10px;">Ⓜ️</div>
+                    <div class="wallet-balance-text" id="wallet-balance-display">0 Ⓜ️</div>
+                    <p>Метро-Коины — валюта сети. Обычные пользователи могут купить её только через реальные деньги у Администрации!</p>
+                </div>
+            </div>
+
+            <!-- ВКЛАДКА 4: ПОДПИСКИ -->
+            <div id="subs-tab" class="tab-content" style="display: none;">
+                <h2>Магазин Подписок и Статусов</h2>
+                <div class="sub-tier">
+                    <div>
+                        <div class="sub-title" style="color: #1d9bf0;">Metro Premium <span class="verified-x" style="display:inline-flex">✓</span></div>
+                        <p>Легендарная голубая галочка X у вашего ника.</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="sub-price">30 Ⓜ️</div>
+                        <button class="btn" id="buy-premium-btn">Купить</button>
+                    </div>
+                </div>
+                <div class="sub-tier">
+                    <div>
+                        <div class="sub-title" style="color: #00ffaa;"><i class="fa-solid fa-code"></i> Статус Разработчика</div>
+                        <p>Добавляет бэйдж [РАЗРАБ]. Выдается только Администрацией.</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="sub-price" style="color: #4e5465;">Доступ: Admin</div>
+                        <button class="btn btn-locked" id="buy-dev-btn" disabled><i class="fa-solid fa-lock"></i> Только админы</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ВКЛАДКА 5: МАГАЗИН ПОДАРКОВ -->
+            <div id="gifts-tab" class="tab-content" style="display: none;">
+                <h2>Витрина Подарков MetroNet</h2>
+                <p style="color: #8a90a0; margin-bottom: 25px;">Стоимость любого подарка для обычных людей — 20 Ⓜ️. Создателю платформы — бесплатно.</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px;">
+                    <div class="gift-card" data-gift-id="cyber-train">
+                        <div class="gift-icon">🚄</div>
+                        <div class="gift-name">Кибер-Состав</div>
+                        <div class="gift-cost">20 Ⓜ️</div>
+                        <button class="btn btn-buy-gift">Взять</button>
+                    </div>
+                    <div class="gift-card" data-gift-id="neon-heart">
+                        <div class="gift-icon">💙</div>
+                        <div class="gift-name">Неоновое Сердце</div>
+                        <div class="gift-cost">20 Ⓜ️</div>
+                        <button class="btn btn-buy-gift">Взять</button>
+                    </div>
+                    <div class="gift-card" data-gift-id="welding-mask">
+                        <div class="gift-icon">🎭</div>
+                        <div class="gift-name">Маска Сварщика</div>
+                        <div class="gift-cost">20 Ⓜ️</div>
+                        <button class="btn btn-buy-gift">Взять</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Подключаем логику -->
+    <script src="script.js"></script>
+</body>
+</html>

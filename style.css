@@ -1,0 +1,277 @@
+body { 
+    font-family: 'Segoe UI', Roboto, sans-serif; 
+    background: #0b0d14; 
+    color: #f0f3f5; 
+    margin: 0; 
+}
+
+.header { 
+    background: linear-gradient(135deg, #05070f 0%, #131622 50%, #0d253f 100%); 
+    padding: 18px 30px; 
+    border-bottom: 2px solid #1d9bf0; 
+    font-weight: bold; 
+    font-size: 22px;
+    color: #ffffff;
+    box-shadow: 0 4px 20px rgba(29, 155, 240, 0.15);
+    background-size: 200% 200% !important;
+    animation: gradientMove 8s ease infinite;
+}
+.header span { color: #1d9bf0; }
+.header i { margin-right: 10px; color: #1d9bf0; }
+
+.main { 
+    display: flex; 
+    max-width: 1000px; 
+    margin: 30px auto; 
+    gap: 30px; 
+    padding: 0 20px;
+}
+
+.menu { width: 200px; }
+.menu a { 
+    display: flex;
+    align-items: center;
+    padding: 12px 15px; 
+    color: #8a90a0; 
+    text-decoration: none; 
+    margin-bottom: 5px;
+    border-radius: 6px;
+    transition: 0.2s;
+    font-weight: 500;
+}
+.menu a i { margin-right: 12px; width: 18px; text-align: center; }
+.menu a:hover { background: #131622; color: #1d9bf0; }
+.menu a.active { background: #1b2031; color: #1d9bf0; border-left: 3px solid #1d9bf0; }
+
+.feed { 
+    flex: 1; 
+    background: #131622; 
+    padding: 25px; 
+    border-radius: 12px; 
+    border: 1px solid #222738; 
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    background: #0b0d14;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #222738;
+    margin-bottom: 25px;
+}
+.profile-avatar {
+    width: 60px;
+    height: 60px;
+    background: #1b2031;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border: 2px solid #1d9bf0;
+    margin-right: 15px;
+    color: #1d9bf0;
+    box-shadow: 0 0 10px rgba(29, 155, 240, 0.2);
+}
+.profile-name-wrapper { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.profile-display-name { font-size: 18px; font-weight: bold; color: #ffffff; }
+.profile-username { font-size: 14px; color: #717684; margin-top: 2px; }
+.profile-balance { font-size: 13px; color: #ffd700; margin-top: 4px; font-weight: bold; }
+
+.btn { 
+    background: linear-gradient(135deg, #1d9bf0 0%, #0072ff 100%); 
+    color: #ffffff; 
+    border: none; 
+    padding: 12px 26px; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-weight: bold;
+    font-size: 15px;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 114, 255, 0.3);
+}
+.btn:hover { 
+    background: linear-gradient(135deg, #0072ff 0%, #0052d4 100%); 
+    box-shadow: 0 6px 20px rgba(0, 114, 255, 0.6);
+    transform: translateY(-1px);
+}
+
+.btn-edit {
+    background: transparent;
+    border: 1px solid #222738;
+    color: #8a90a0;
+    padding: 8px 14px;
+    font-size: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+.btn-edit:hover { border-color: #1d9bf0; color: #1d9bf0; background: rgba(29, 155, 240, 0.05); }
+
+textarea, input[type="text"] { 
+    width: 100%; 
+    background: #0b0d14;
+    border: 1px solid #222738;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    resize: none;
+    box-sizing: border-box;
+    font-size: 15px;
+    transition: 0.2s;
+}
+textarea:focus, input[type="text"]:focus { outline: none; border-color: #1d9bf0; box-shadow: 0 0 8px rgba(29, 155, 240, 0.15); }
+textarea { margin-bottom: 15px; }
+
+.edit-form {
+    background: #0b0d14;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #1d9bf0;
+    margin-bottom: 25px;
+    display: none;
+    box-shadow: 0 0 15px rgba(29, 155, 240, 0.1);
+}
+.edit-form-group { margin-bottom: 15px; }
+.edit-form-group label { display: block; font-size: 13px; color: #8a90a0; margin-bottom: 6px; }
+
+.verified-x {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    background: #1d9bf0;
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: bold;
+}
+.badge-dev {
+    display: none;
+    background: rgba(0, 255, 170, 0.1);
+    color: #00ffaa;
+    border: 1px solid #00ffaa;
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.system-notice { background: #0b0d14; padding: 15px; border-radius: 8px; border-left: 3px solid #1d9bf0; margin-bottom: 15px; }
+.wallet-card { background: linear-gradient(135deg, #1b2031 0%, #0b0d14 100%); padding: 30px; border-radius: 12px; border: 1px solid #ffd700; text-align: center; }
+.wallet-balance-text { font-size: 24px; font-weight: bold; color: #ffd700; }
+.wallet-card p { color: #8a90a0; max-width: 400px; margin: 15px auto 0 auto; line-height: 1.5; font-size: 14px; }
+
+.sub-tier { background: #0b0d14; border: 1px solid #222738; padding: 20px; border-radius: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+.sub-tier p { color: #8a90a0; font-size: 14px; margin: 5px 0 0 0; }
+.sub-title { font-size: 18px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+.sub-price { color: #ffd700; font-weight: bold; }
+
+/* --- СТИЛИ И АНИМАЦИИ ПОДАРКОВ --- */
+.gift-card { background: #0b0d14; border: 1px solid #222738; border-radius: 12px; padding: 20px; text-align: center; transition: 0.3s; }
+.gift-card:hover { border-color: #1d9bf0; box-shadow: 0 0 15px rgba(29, 155, 240, 0.2); transform: translateY(-3px); }
+.gift-icon { font-size: 40px; margin-bottom: 10px; animation: pulseGift 3s ease-in-out infinite; }
+.gift-name { font-weight: bold; font-size: 15px; margin-bottom: 5px; }
+.gift-cost { color: #ffd700; font-size: 13px; font-weight: bold; margin-bottom: 15px; }
+.gift-card .btn { padding: 6px 15px; font-size: 13px; width: 100%; }
+
+.profile-gift-badge { font-size: 20px; background: #1b2031; padding: 5px 8px; border-radius: 8px; border: 1px solid #222738; animation: slideInPost 0.4s ease; }
+
+/* --- ЭФФЕКТЫ И ПЛАВНОСТЬ --- */
+.tab-content { animation: fadeInTab 0.4s ease-in-out; }
+.post-item { background: #0b0d14; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid transparent; border-image: linear-gradient(to bottom, #1d9bf0, #0072ff) 1 100%; animation: slideInPost 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28); transition: transform 0.2s; }
+.post-item:hover { transform: scale(1.01); }
+
+@keyframes fadeInTab { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideInPost { from { opacity: 0; transform: translateY(-20px) scale(0.95); filter: blur(5px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+@keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes pulseGift { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+.btn-locked { background: #1b2031 !important; color: #4e5465 !important; border: 1px dashed #2d3142 !important; box-shadow: none !important; cursor: not-allowed !important; }
+/* --- ЭФФЕКТЫ И 3D АНИМАЦИИ ДЛЯ ПОДАРКОВ --- */
+
+/* Карточка подарка */
+.gift-card {
+    background: #0b0d14;
+    border: 1px solid #222738;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    /* Плавный возврат в исходное положение при уходе мышки (0.3 секунды) */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+/* Эффект объема при наведении на карточку */
+.gift-card:hover {
+    border-color: #1d9bf0;
+    /* Сине-голубое неоновое свечение */
+    box-shadow: 0 10px 25px rgba(29, 155, 240, 0.25); 
+    /* Карточка приподнимается вверх на 5 пикселей */
+    transform: translateY(-5px); 
+}
+
+/* Сама 3D-иконка внутри карточки */
+.gift-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    /* Бесконечная плавная пульсация (длится 3 секунды) */
+    animation: pulse3D 3s ease-in-out infinite; 
+    /* Плавное увеличение самой иконки при наведении */
+    transition: transform 0.3s ease; 
+}
+
+/* Когда наводим мышь на карточку, 3D-иконка внутри дополнительно увеличивается */
+.gift-card:hover .gift-icon {
+    transform: scale(1.12); 
+}
+
+/* Красивый значок подарка, который падает в профиль под аватарку */
+.profile-gift-badge {
+    display: inline-flex;
+    background: #1b2031;
+    padding: 6px;
+    border-radius: 50%; /* Делаем круглую рамку вокруг 3D-подарка */
+    border: 1px solid #222738;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    /* Анимация плавного появления значка (вылет сверху с эффектом пружины) */
+    animation: popInBadge 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transition: all 0.2s ease;
+}
+.profile-gift-badge:hover {
+    border-color: #1d9bf0;
+    transform: scale(1.1) rotate(5deg); /* Слегка увеличивается и наклоняется */
+}
+
+/* --- КЛЮЧЕВЫЕ КАДРЫ (МЕХАНИКА ДВИЖЕНИЯ) --- */
+
+/* 1. Бесконечное "дыхание" / пульсация 3D-модели */
+@keyframes pulse3D {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+    }
+    50% {
+        /* В середине анимации иконка чуть взлетает и увеличивается */
+        transform: scale(1.05) translateY(-3px);
+        /* Добавляем мягкую тень под нее */
+        filter: drop-shadow(0 10px 12px rgba(29, 155, 240, 0.2));
+    }
+}
+
+/* 2. Эффект пружины при падении подарка в профиль */
+@keyframes popInBadge {
+    0% {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.6);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
